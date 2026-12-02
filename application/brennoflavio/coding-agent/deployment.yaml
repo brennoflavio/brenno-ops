@@ -31,6 +31,7 @@ spec:
               cp /source/known_hosts /git-ssh/known_hosts
               cp /git-http-source/credentials /git-http/credentials
               cp /agent-config-source/coding-agent-config.json /agent-config/coding-agent-config.json
+              cp /agent-config-source/settings.json /agent-config/settings.json
               cat > /git-http/credential-helper <<'EOF'
               #!/bin/sh
               if [ "$1" = get ]; then
@@ -49,7 +50,7 @@ spec:
               EOF
               chown -R 1000:1000 /git-ssh /git-http /agent-config
               chmod 0700 /git-ssh /git-http /agent-config
-              chmod 0600 /git-ssh/id_ed25519 /git-ssh/config /git-http/credentials /agent-config/coding-agent-config.json
+              chmod 0600 /git-ssh/id_ed25519 /git-ssh/config /git-http/credentials /agent-config/coding-agent-config.json /agent-config/settings.json
               chmod 0700 /git-http/credential-helper
               chmod 0644 /git-ssh/known_hosts
           volumeMounts:
@@ -148,6 +149,9 @@ spec:
             - name: coding-agent-config
               mountPath: /home/pi/.pi/agent/coding-agent-config.json
               subPath: coding-agent-config.json
+            - name: coding-agent-config
+              mountPath: /home/pi/.pi/agent/settings.json
+              subPath: settings.json
             - name: forgejo-git-http
               mountPath: /run/git-http
               readOnly: true
@@ -180,6 +184,8 @@ spec:
             items:
               - key: coding-agent-config.json
                 path: coding-agent-config.json
+              - key: settings.json
+                path: settings.json
         - name: coding-agent-config
           emptyDir:
             medium: Memory
