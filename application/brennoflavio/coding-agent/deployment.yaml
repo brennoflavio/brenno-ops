@@ -80,6 +80,10 @@ spec:
           image: git.brennoflavio.com.br/brennoflavio/coding-agent:main-6139370-1796487697 # {"$imagepolicy": "coding-agent:coding-agent"}
           imagePullPolicy: IfNotPresent
           workingDir: /home/pi
+          ports:
+            - name: matrix-http
+              containerPort: 8787
+              protocol: TCP
           env:
             - name: HOME
               value: /home/pi

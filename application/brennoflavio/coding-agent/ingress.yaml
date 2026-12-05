@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: coding-agent
+  namespace: coding-agent
+  annotations:
+    cert-manager.io/cluster-issuer: lets-encrypt-dns01
+spec:
+  ingressClassName: internal-traefik
+  rules:
+    - host: coding-agent.home.brennoflavio.com.br
+      http:
+        paths:
+          - path: /v1/messages
+            pathType: Exact
+            backend:
+              service:
+                name: coding-agent
+                port:
+                  name: matrix-http
+  tls:
+    - hosts:
+        - coding-agent.home.brennoflavio.com.br
+      secretName: coding-agent-tls

@@ -6,6 +6,8 @@ resources:
   - pvc.yaml
   - secret.yaml
   - deployment.yaml
+  - service.yaml
+  - ingress.yaml
   - image-repository.yaml
   - image-policy.yaml
   - image-update-automation.yaml
