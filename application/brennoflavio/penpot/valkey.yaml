@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: valkey
+  namespace: penpot
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: penpot-valkey
+  template:
+    metadata:
+      labels:
+        app: penpot-valkey
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: valkey
+          image: valkey/valkey:8.1.8
+          args: ["valkey-server", "/etc/valkey/valkey.conf", "--save", "", "--appendonly", "no", "--maxmemory", "96mb"]
+          ports:
+            - name: valkey
+              containerPort: 6379
+          resources:
+            requests:
+              cpu: 25m
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/valkey
+              readOnly: true
+      volumes:
+        - name: config
+          secret:
+            secretName: penpot-secrets
+            items:
+              - key: valkey.conf
+                path: valkey.conf
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: valkey
+  namespace: penpot
+spec:
+  selector:
+    app: penpot-valkey
+  ports:
+    - name: valkey
+      port: 6379
+      targetPort: valkey

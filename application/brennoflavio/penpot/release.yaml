@@ -1,0 +1,97 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: penpot
+  namespace: penpot
+spec:
+  releaseName: penpot
+  interval: 30m
+  chart:
+    spec:
+      chart: penpot
+      version: "1.16.0"
+      sourceRef:
+        kind: HelmRepository
+        name: penpot
+  install:
+    remediation:
+      retries: 3
+  values:
+    config:
+      publicUri: https://penpot.brennoflavio.com.br
+      flags: "disable-registration enable-login-with-password disable-email-verification disable-smtp enable-prepl-server enable-mcp"
+      existingSecret: penpot-secrets
+      secretKeys:
+        apiSecretKey: api-secret-key
+      telemetryEnabled: false
+      fileDataBackend: db
+      httpServerWorkerProcesses: 1
+      postgresql:
+        host: postgres
+        database: postgres
+        username: postgres
+        existingSecret: penpot-secrets
+        secretKeys:
+          passwordKey: postgres-password
+      redis:
+        existingSecret: penpot-secrets
+        secretKeys:
+          redisUriKey: redis-uri
+      objectsStorage:
+        storageBackend: fs
+    persistence:
+      assets:
+        enabled: true
+        existingClaim: penpot-assets
+    ingress:
+      enabled: true
+      className: external-traefik
+      annotations:
+        cert-manager.io/cluster-issuer: lets-encrypt
+        external-dns.alpha.kubernetes.io/target: brennoflavio.com.br
+      hosts:
+        - penpot.brennoflavio.com.br
+      tls:
+        - hosts:
+            - penpot.brennoflavio.com.br
+          secretName: penpot-tls
+    backend:
+      resources:
+        requests:
+          cpu: 250m
+          memory: 2Gi
+        limits:
+          memory: 2Gi
+    frontend:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
+        limits:
+          memory: 128Mi
+    exporter:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 1Gi
+        limits:
+          memory: 1Gi
+    adminConsole:
+      # Account setup uses the backend CLI; the chart still renders this Deployment.
+      replicaCount: 0
+      resources:
+        requests:
+          cpu: 25m
+          memory: 256Mi
+        limits:
+          memory: 256Mi
+    mcp:
+      extraEnvs:
+        - name: PENPOT_MCP_AUTH_URI
+          value: https://penpot.brennoflavio.com.br/api/mcp/oauth
+      resources:
+        requests:
+          cpu: 50m
+          memory: 256Mi
+        limits:
+          memory: 256Mi
