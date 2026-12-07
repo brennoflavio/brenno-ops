@@ -121,10 +121,10 @@ cronjob:
                 memory: 256Mi
 resources:
     requests:
-        memory: 2304Mi
+        memory: 2048Mi
         cpu: 1400m
     limits:
-        memory: 2304Mi
+        memory: 2048Mi
 internalDatabase:
     enabled: false
 mariadb:

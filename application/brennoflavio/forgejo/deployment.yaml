@@ -68,7 +68,7 @@ spec:
             limits:
               memory: 2Gi
             requests:
-              cpu: "4"
+              cpu: 2500m
               memory: 2Gi
           volumeMounts:
             - name: forgejo-data

@@ -32,10 +32,10 @@ spec:
         cert-manager.io/cluster-issuer: lets-encrypt-dns01
     resources:
       requests:
-        memory: 768Mi
-        cpu: 250m
+        memory: 640Mi
+        cpu: 150m
       limits:
-        memory: 768Mi
+        memory: 640Mi
     volumes:
       - name: space
         persistentVolumeClaim:

@@ -60,7 +60,7 @@ spec:
         prometheus.io/port: "9100"
     resources:
       limits:
-        memory: 1Gi
+        memory: 512Mi
       requests:
         cpu: 200m
-        memory: 1Gi
+        memory: 512Mi
