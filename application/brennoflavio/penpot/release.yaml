@@ -19,7 +19,7 @@ spec:
   values:
     config:
       publicUri: https://penpot.brennoflavio.com.br
-      flags: "disable-registration enable-login-with-password disable-email-verification disable-smtp enable-prepl-server enable-mcp"
+      flags: "disable-registration enable-login-with-password disable-email-verification disable-smtp enable-prepl-server enable-mcp disable-admin-console"
       existingSecret: penpot-secrets
       secretKeys:
         apiSecretKey: api-secret-key
