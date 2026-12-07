@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: valkey
-          image: valkey/valkey:8.1.8
+          image: valkey/valkey:8.1.10
           args: ["valkey-server", "/etc/valkey/valkey.conf", "--save", "", "--appendonly", "no", "--maxmemory", "96mb"]
           ports:
             - name: valkey
