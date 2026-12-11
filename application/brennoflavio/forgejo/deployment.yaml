@@ -121,9 +121,9 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 192Mi
+              memory: 256Mi
             limits:
-              memory: 192Mi
+              memory: 256Mi
           volumeMounts:
             - name: anubis-policy
               mountPath: /etc/anubis
