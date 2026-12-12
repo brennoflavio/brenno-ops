@@ -9,6 +9,3 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
-  - image-repository.yaml
-  - image-policy.yaml
-  - image-update-automation.yaml
