@@ -1,0 +1,8 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: silverbullet
+  namespace: silverbullet-v3
+spec:
+  interval: 1h
+  url: https://bnason.github.io/silverbullet-chart

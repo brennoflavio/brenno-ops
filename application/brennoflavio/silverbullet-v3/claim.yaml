@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: silverbullet-v3-data
+  namespace: silverbullet-v3
+  annotations:
+    volume.kubernetes.io/selected-node: brenno-server
+spec:
+  storageClassName: local-path
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 8Gi
