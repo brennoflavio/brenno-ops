@@ -102,24 +102,3 @@ data:
       #  comment = All my important messages
       #}
     }
-  90-fts-solr.conf: |
-    language pt {
-      default = yes
-    }
-
-    mail_plugins {
-      fts = yes
-      fts_solr = yes
-    }
-
-    fts solr {
-    }
-
-    fts_solr_url = http://solr.mail.svc.cluster.local:8983/solr/dovecot/
-    fts_autoindex = yes
-    fts_search_add_missing = yes
-    fts_search_read_fallback = no
-
-    mailbox Trash {
-      fts_autoindex = no
-    }

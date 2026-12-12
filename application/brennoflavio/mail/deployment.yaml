@@ -80,10 +80,6 @@ spec:
               mountPath: /etc/dovecot/conf.d/15-mailboxes.conf
               subPath: 15-mailboxes.conf
               readOnly: true
-            - name: dovecot-configs
-              mountPath: /etc/dovecot/conf.d/90-fts-solr.conf
-              subPath: 90-fts-solr.conf
-              readOnly: true
             - name: rspamd-configs
               mountPath: /tmp/docker-mailserver/rspamd/override.d/classifier-bayes.conf
               subPath: classifier-bayes.conf
