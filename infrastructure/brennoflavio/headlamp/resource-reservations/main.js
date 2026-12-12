@@ -30,7 +30,10 @@ function requestChart(resource, title, parse, scale, unit) {
     const tile = props => React.createElement(CommonComponents.TileChart, { title, ...props });
 
     if (nodes.errors?.length || pods.errors?.length) return tile({ legend: 'Unavailable' });
-    if (!nodes.isSuccess || !pods.isSuccess) return tile({ data: [], total: -1, label: '…' });
+    // Headlamp can report success before the initial lists are populated.
+    if (!nodes.isSuccess || !pods.isSuccess || !nodes.items || !pods.items) {
+      return tile({ data: [], total: -1, label: '…' });
+    }
 
     const nodeNames = new Set(nodes.items.map(node => node.metadata.name));
     const total = nodes.items.reduce((sum, node) =>
