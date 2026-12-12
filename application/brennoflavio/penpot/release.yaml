@@ -70,12 +70,15 @@ spec:
         limits:
           memory: 128Mi
     exporter:
+      extraEnvs:
+        - name: PENPOT_BROWSER_POOL_MIN
+          value: "1"
       resources:
         requests:
           cpu: 100m
-          memory: 1Gi
+          memory: 1536Mi
         limits:
-          memory: 1Gi
+          memory: 1536Mi
     adminConsole:
       # Account setup uses the backend CLI; the chart still renders this Deployment.
       replicaCount: 0
