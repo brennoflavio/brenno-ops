@@ -6,3 +6,10 @@ resources:
   - cluster-role.yaml
   - repository.yaml
   - release.yaml
+configMapGenerator:
+  - name: headlamp-resource-reservations
+    files:
+      - resource-reservations/main.js
+      - resource-reservations/package.json
+configurations:
+  - kustomizeconfig.yaml

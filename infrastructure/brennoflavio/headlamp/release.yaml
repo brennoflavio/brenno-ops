@@ -26,6 +26,14 @@ spec:
       oidc:
         secret:
           create: false
+    volumes:
+      - name: resource-reservations
+        configMap:
+          name: headlamp-resource-reservations
+    volumeMounts:
+      - name: resource-reservations
+        mountPath: /headlamp/plugins/resource-reservations
+        readOnly: true
     ingress:
       enabled: true
       ingressClassName: internal-traefik
