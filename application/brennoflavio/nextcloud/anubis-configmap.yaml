@@ -30,6 +30,9 @@ data:
       - name: nextcloud-tasks-api
         path_regex: ^/(?:index\.php/)?apps/tasks/api/v1(?:/.*)?$
         action: ALLOW
+      - name: nextcloud-deck-api
+        path_regex: ^/(?:index\.php/)?apps/deck/api/v1\.0(?:/.*)?$
+        action: ALLOW
       - name: nextcloud-calendar-api
         path_regex: ^/(?:index\.php/)?apps/calendar/v1(?:/.*)?$
         action: ALLOW
