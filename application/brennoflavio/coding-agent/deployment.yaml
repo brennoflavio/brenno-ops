@@ -84,6 +84,9 @@ spec:
             - name: matrix-http
               containerPort: 8787
               protocol: TCP
+            - name: vault-http
+              containerPort: 8788
+              protocol: TCP
           env:
             - name: HOME
               value: /home/pi
@@ -129,11 +132,6 @@ spec:
               value: credential.helper
             - name: GIT_CONFIG_VALUE_1
               value: '!/run/git-http/credential-helper'
-            - name: PI_SECRETS
-              valueFrom:
-                secretKeyRef:
-                  name: coding-agent-secrets
-                  key: PI_SECRETS
           resources:
             requests:
               cpu: 2000m
@@ -145,6 +143,9 @@ spec:
               mountPath: /home/pi
             - name: data
               mountPath: /data
+            - name: vault-key
+              mountPath: /run/secrets/pi-vault
+              readOnly: true
             - name: state
               mountPath: /home/pi/.pi/agent
             - name: forgejo-git
@@ -166,6 +167,14 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: coding-agent-data
+        - name: vault-key
+          secret:
+            secretName: coding-agent-secrets
+            defaultMode: 292 # 0444
+            optional: true
+            items:
+              - key: PI_VAULT_KEY
+                path: key
         - name: state
           persistentVolumeClaim:
             claimName: coding-agent-state

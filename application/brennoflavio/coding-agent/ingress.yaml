@@ -18,6 +18,13 @@ spec:
                 name: coding-agent
                 port:
                   name: matrix-http
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: coding-agent
+                port:
+                  name: vault-http
   tls:
     - hosts:
         - coding-agent.home.brennoflavio.com.br

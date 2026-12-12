@@ -12,3 +12,7 @@ spec:
       protocol: TCP
       port: 8787
       targetPort: matrix-http
+    - name: vault-http
+      protocol: TCP
+      port: 8788
+      targetPort: vault-http
