@@ -42,14 +42,14 @@ spec:
       annotations:
         cert-manager.io/cluster-issuer: lets-encrypt-dns01
       hosts:
-        - host: notes-v3.home.brennoflavio.com.br
+        - host: notes.home.brennoflavio.com.br
           paths:
             - path: /
               pathType: Prefix
       tls:
         - secretName: silverbullet-v3-ingress-tls
           hosts:
-            - notes-v3.home.brennoflavio.com.br
+            - notes.home.brennoflavio.com.br
     livenessProbe:
       httpGet:
         path: /.instance
