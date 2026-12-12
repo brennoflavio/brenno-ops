@@ -123,5 +123,5 @@ data:
 
     service indexer-worker {
       process_limit = 1
-      vsz_limit = 256M
+      vsz_limit = 1G
     }
