@@ -8,6 +8,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - mcp-callback-ingress.yaml
   - image-repository.yaml
   - image-policy.yaml
   - image-update-automation.yaml
