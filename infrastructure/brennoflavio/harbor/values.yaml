@@ -80,10 +80,10 @@ registry:
   controller:
     resources:
       requests:
-        cpu: 10m
-        memory: 16Mi
+        cpu: 20m
+        memory: 32Mi
       limits:
-        memory: 16Mi
+        memory: 32Mi
 database:
   internal:
     resources:
