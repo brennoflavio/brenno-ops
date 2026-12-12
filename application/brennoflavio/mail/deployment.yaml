@@ -56,9 +56,9 @@ spec:
               type: RuntimeDefault
           resources:
             limits:
-              memory: 3Gi
+              memory: 2560Mi
             requests:
-              memory: 3Gi
+              memory: 2560Mi
               cpu: 50m
           volumeMounts:
             - name: mail

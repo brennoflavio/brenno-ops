@@ -81,9 +81,9 @@ spec:
                         resources:
                           requests:
                             cpu: 10m
-                            memory: 2Gi
+                            memory: 64Mi
                           limits:
-                            memory: 2Gi
+                            memory: 64Mi
   valuesFrom:
     - kind: ConfigMap
       name: nextcloud-public-values

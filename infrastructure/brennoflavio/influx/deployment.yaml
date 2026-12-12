@@ -61,9 +61,9 @@ spec:
           resources:
             requests:
               cpu: 125m
-              memory: 4Gi
+              memory: 3Gi
             limits:
-              memory: 4Gi
+              memory: 3Gi
           volumeMounts:
             - name: storage
               mountPath: /var/lib/influxdb2

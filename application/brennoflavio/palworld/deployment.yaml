@@ -50,9 +50,9 @@ spec:
           resources:
             requests:
               cpu: "2"
-              memory: 6Gi
+              memory: 4608Mi
             limits:
-              memory: 6Gi
+              memory: 4608Mi
           volumeMounts:
             - name: saved
               mountPath: /pal/Package/Pal/Saved
