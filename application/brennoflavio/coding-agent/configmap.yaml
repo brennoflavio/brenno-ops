@@ -22,7 +22,8 @@ data:
         "skill-paths",
         "caldav",
         "web-browse",
-        "whatsapp"
+        "whatsapp",
+        "openai-tools"
       ],
       "skills": [
         "actual-budget",
@@ -57,34 +58,10 @@ data:
         "password": "{{ matrix.password }}",
         "ownerId": "@brenno:brennoflavio.com.br",
         "httpServer": true,
-        "mcpOAuthCallbackUrl": "https://coding-agent.brennoflavio.com.br/oauth/mcp/callback"
+        "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br/oauth/mcp/callback"
       },
       "openai": {
         "apikey": "{{ openai.password }}"
-      },
-      "models": {
-        "docker": {
-          "provider": "openai-codex",
-          "model": "gpt-6.2-sol",
-          "thinkingLevel": "high"
-        },
-        "cron": {
-          "fast": {
-            "provider": "openai-codex",
-            "model": "gpt-6.2-sol",
-            "thinkingLevel": "low"
-          },
-          "standard": {
-            "provider": "openai-codex",
-            "model": "gpt-6.2-sol",
-            "thinkingLevel": "high"
-          },
-          "stronger": {
-            "provider": "openai-codex",
-            "model": "gpt-6.3-astra",
-            "thinkingLevel": "xhigh"
-          }
-        }
       }
     }
   settings.json: |
