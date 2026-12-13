@@ -6,7 +6,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: lets-encrypt
     external-dns.alpha.kubernetes.io/target: "brennoflavio.com.br"
-    # The query string contains the OAuth authorization code and state.
+    # Keep OAuth callback parameters and login requests out of access logs.
     traefik.ingress.kubernetes.io/router.observability.accesslogs: "false"
 spec:
   ingressClassName: external-traefik
@@ -14,6 +14,13 @@ spec:
     - host: coding-agent.brennoflavio.com.br
       http:
         paths:
+          - path: /oauth/login
+            pathType: Exact
+            backend:
+              service:
+                name: coding-agent
+                port:
+                  name: matrix-http
           - path: /oauth/mcp/callback
             pathType: Exact
             backend:
