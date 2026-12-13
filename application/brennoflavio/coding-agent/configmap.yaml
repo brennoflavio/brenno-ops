@@ -58,7 +58,7 @@ data:
         "password": "{{ matrix.password }}",
         "ownerId": "@brenno:brennoflavio.com.br",
         "httpServer": true,
-        "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br/oauth/mcp/callback"
+        "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br"
       },
       "openai": {
         "apikey": "{{ openai.password }}"
