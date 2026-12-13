@@ -191,8 +191,8 @@ spec:
           emptyDir:
             medium: Memory
         - name: coding-agent-config-source
-          secret:
-            secretName: coding-agent-secrets
+          configMap:
+            name: coding-agent-config
             defaultMode: 256
             items:
               - key: coding-agent-config.json
