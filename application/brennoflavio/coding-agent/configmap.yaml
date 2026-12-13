@@ -22,12 +22,16 @@ data:
         "skill-paths",
         "caldav",
         "web-browse",
-        "whatsapp",
-        "change-coding-agent-settings",
-        "change-pi-settings",
-        "openai-tools"
+        "whatsapp"
       ],
-      "skills": ["actual-budget", "playwright-cli", "create-skill", "create-prompt"],
+      "skills": [
+        "actual-budget",
+        "playwright-cli",
+        "create-skill",
+        "create-prompt",
+        "change-coding-agent-settings",
+        "change-pi-settings"
+      ],
       "caldav": {
         "baseUrl": "https://nextcloud.brennoflavio.com.br/",
         "calendarUrl": "https://nextcloud.brennoflavio.com.br/remote.php/dav/calendars/brenno/personal/",
