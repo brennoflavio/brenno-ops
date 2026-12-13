@@ -18,6 +18,13 @@ spec:
                 name: coding-agent
                 port:
                   name: matrix-http
+          - path: /v1/sessions
+            pathType: Prefix
+            backend:
+              service:
+                name: coding-agent
+                port:
+                  name: matrix-http
           - path: /
             pathType: Prefix
             backend:
