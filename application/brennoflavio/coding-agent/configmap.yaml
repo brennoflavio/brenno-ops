@@ -69,7 +69,7 @@ data:
       "compaction": {
         "enabled": true
       },
-      "defaultProjectTrust": "always"
+      "defaultProjectTrust": "always",
       "defaultProvider": "openai",
       "defaultModel": "gpt-6.2-sol",
       "defaultThinkingLevel": "medium"
