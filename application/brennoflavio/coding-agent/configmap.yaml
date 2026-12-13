@@ -22,7 +22,10 @@ data:
         "skill-paths",
         "caldav",
         "web-browse",
-        "whatsapp"
+        "whatsapp",
+        "change-coding-agent-settings",
+        "change-pi-settings",
+        "openai-tools"
       ],
       "skills": ["actual-budget", "playwright-cli", "create-skill", "create-prompt"],
       "caldav": {
@@ -51,6 +54,9 @@ data:
         "ownerId": "@brenno:brennoflavio.com.br",
         "httpServer": true,
         "mcpOAuthCallbackUrl": "https://coding-agent.brennoflavio.com.br/oauth/mcp/callback"
+      },
+      "openai": {
+        "apikey": "{{ openai.password }}"
       },
       "models": {
         "docker": {
