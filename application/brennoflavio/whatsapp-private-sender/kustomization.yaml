@@ -11,3 +11,7 @@ resources:
   - image-repository.yaml
   - image-policy.yaml
   - image-update-automation.yaml
+secretGenerator:
+  - name: whatsapp-private-sender-webhooks
+    files:
+      - webhooks.yaml

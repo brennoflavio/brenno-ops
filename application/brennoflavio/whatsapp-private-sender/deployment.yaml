@@ -58,7 +58,13 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+            - name: webhooks
+              mountPath: /run/secrets/webhooks
+              readOnly: true
       volumes:
+        - name: webhooks
+          secret:
+            secretName: whatsapp-private-sender-webhooks
         - name: data
           persistentVolumeClaim:
             claimName: whatsapp-private-sender
