@@ -6,4 +6,3 @@ metadata:
 data:
   WHATSAPP_DB_FOLDER: /data
   WHATSAPP_MESSAGES_TTL: "30"
-  WHATSAPP_WEBHOOKS_FILE: /run/secrets/webhooks/webhooks.yaml
