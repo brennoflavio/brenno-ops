@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: whatsapp-private-sender
-          image: registry.home.brennoflavio.com.br/apps/whatsapp-private-sender:master-e6fbb23-1797368336 # {"$imagepolicy": "whatsapp-private-sender:whatsapp-private-sender"}
+          image: registry.home.brennoflavio.com.br/apps/whatsapp-private-sender:master-b27ce3c-1797477043 # {"$imagepolicy": "whatsapp-private-sender:whatsapp-private-sender"}
           ports:
             - name: http
               containerPort: 8080
