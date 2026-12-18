@@ -1,0 +1,56 @@
+{
+  "secretsBackend": "vault",
+  "vault": {
+    "host": "0.0.0.0"
+  },
+  "extensions": [
+    "agent-credentials",
+    "bank-statement",
+    "credit-card",
+    "cron",
+    "get-credentials",
+    "mcp-servers",
+    "secrets-startup",
+    "send-email",
+    "skill-paths",
+    "caldav",
+    "web-browse",
+    "whatsapp"
+  ],
+  "skills": [
+    "actual-budget",
+    "playwright-cli",
+    "create-skill",
+    "create-prompt",
+    "change-coding-agent-settings",
+    "change-pi-settings"
+  ],
+  "caldav": {
+    "baseUrl": "https://nextcloud.brennoflavio.com.br/",
+    "calendarUrl": "https://nextcloud.brennoflavio.com.br/remote.php/dav/calendars/brenno/personal/",
+    "taskStoreUrl": "https://nextcloud.brennoflavio.com.br/remote.php/dav/calendars/brenno/tasks/",
+    "timeZone": "America/Sao_Paulo",
+    "username": "{{ caldav.username }}",
+    "password": "{{ caldav.password }}"
+  },
+  "mcp": {
+    "forgejo": {
+      "url": "https://forgejo-mcp.home.brennoflavio.com.br/mcp",
+      "headers": {
+        "Authorization": "Bearer {{ forgejo.password }}"
+      }
+    },
+    "silverbullet": {
+      "url": "https://notes.home.brennoflavio.com.br/.mcp"
+    }
+  },
+  "matrix": {
+    "homeserver": "https://matrix.brennoflavio.com.br",
+    "userId": "{{ matrix.username }}",
+    "password": "{{ matrix.password }}",
+    "ownerId": "@brenno:brennoflavio.com.br",
+    "httpServer": true,
+    "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br",
+    "baseUrl": "https://coding-agent.home.brennoflavio.com.br"
+  }
+}
