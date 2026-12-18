@@ -22,8 +22,7 @@ data:
         "skill-paths",
         "caldav",
         "web-browse",
-        "whatsapp",
-        "openai-tools"
+        "whatsapp"
       ],
       "skills": [
         "actual-budget",
@@ -60,9 +59,6 @@ data:
         "httpServer": true,
         "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br",
         "baseUrl": "https://coding-agent.home.brennoflavio.com.br"
-      },
-      "openai": {
-        "apikey": "{{ openai.password }}"
       }
     }
   settings.json: |
