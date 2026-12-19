@@ -52,5 +52,35 @@
     "httpServer": true,
     "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br",
     "baseUrl": "https://coding-agent.home.brennoflavio.com.br"
-  }
+  },
+  "pluggy": [
+    {
+      "type": "bank",
+      "label": "inter",
+      "id": "a97ac13d-d116-46e6-ae7d-db880a39b1ee",
+      "clientId": "{{ pluggy.username }}",
+      "clientSecret": "{{ pluggy.password }}"
+    },
+    {
+      "type": "bank",
+      "label": "nubank",
+      "id": "14a85dca-4202-4e99-bae2-ae2b1012e386",
+      "clientId": "{{ pluggy.username }}",
+      "clientSecret": "{{ pluggy.password }}"
+    },
+    {
+      "type": "creditCard",
+      "label": "inter",
+      "id": "3c5e47fb-a4c6-4ca7-a9c8-f73d1b5b5e2f",
+      "clientId": "{{ pluggy_company.username }}",
+      "clientSecret": "{{ pluggy_company.password }}"
+    },
+    {
+      "type": "creditCard",
+      "label": "nubank",
+      "id": "b3cf5694-31af-45fd-afe3-9acbd7de1d30",
+      "clientId": "{{ pluggy_laila.username }}",
+      "clientSecret": "{{ pluggy_laila.password }}"
+    }
+  ]
 }
