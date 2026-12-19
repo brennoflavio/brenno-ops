@@ -72,8 +72,8 @@
       "type": "creditCard",
       "label": "inter",
       "id": "3c5e47fb-a4c6-4ca7-a9c8-f73d1b5b5e2f",
-      "clientId": "{{ pluggy_company.username }}",
-      "clientSecret": "{{ pluggy_company.password }}"
+      "clientId": "{{ pluggy.username }}",
+      "clientSecret": "{{ pluggy.password }}"
     },
     {
       "type": "creditCard",
