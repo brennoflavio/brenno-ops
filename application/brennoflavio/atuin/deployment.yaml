@@ -6,6 +6,8 @@ metadata:
   namespace: atuin
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       io.kompose.service: atuin
@@ -16,7 +18,6 @@ spec:
     spec:
       containers:
         - args:
-            - server
             - start
           env:
             - name: ATUIN_DB_URI
@@ -31,7 +32,7 @@ spec:
               value: "8888"
             - name: ATUIN_OPEN_REGISTRATION
               value: "true"
-          image: ghcr.io/atuinsh/atuin:0056c72
+          image: ghcr.io/atuinsh/atuin:18.29.0
           name: atuin
           ports:
             - containerPort: 8888
