@@ -43,9 +43,9 @@ spec:
           resources:
             requests:
               cpu: 10m
-              memory: 176Mi
+              memory: 256Mi
             limits:
-              memory: 176Mi
+              memory: 256Mi
           volumeMounts:
             - mountPath: /var/lib/postgresql/data/
               name: database
