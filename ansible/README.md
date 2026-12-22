@@ -4,6 +4,10 @@
 ansible-playbook -i inventory/hosts playbook.yaml --ask-vault-pass
 ```
 
+The `k3s` role enables `nomodeset` on the Ubuntu server to keep the local
+console visible. Ansible runs `update-grub` when the drop-in changes but does
+not reboot the server. The setting takes effect on the next normal boot.
+
 ## Uptime Kuma WireGuard client
 
 The `monitoring` host is configured as the `10.77.77.3/32` client of the pfSense

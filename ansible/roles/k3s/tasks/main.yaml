@@ -19,6 +19,26 @@
   changed_when: false
   become: true
 
+- name: Ensure the GRUB drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/default/grub.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Enable nomodeset for the server console
+  ansible.builtin.copy:
+    src: 99-nomodeset.cfg
+    dest: /etc/default/grub.d/99-nomodeset.cfg
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /bin/sh -n %s
+  notify: update grub
+  become: true
+
 - name: Configure inotify instance limit
   ansible.builtin.copy:
     content: |

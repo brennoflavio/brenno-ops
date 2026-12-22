@@ -1,4 +1,8 @@
 ---
+- name: update grub
+  ansible.builtin.command: /usr/sbin/update-grub
+  become: true
+
 - name: reload inotify sysctl
   ansible.builtin.command: /usr/sbin/sysctl -p /etc/sysctl.d/99-inotify.conf
   become: true
