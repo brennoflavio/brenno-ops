@@ -49,6 +49,7 @@
     "userId": "{{ matrix.username }}",
     "password": "{{ matrix.password }}",
     "ownerId": "@brenno:brennoflavio.com.br",
+    "trustedUsers": ["@laila:brennoflavio.com.br"],
     "httpServer": true,
     "oauthBaseUrl": "https://coding-agent.brennoflavio.com.br",
     "baseUrl": "https://coding-agent.home.brennoflavio.com.br"
