@@ -1,3 +1,9 @@
+global:
+    security:
+        # Bitnami's chart rejects the relocated legacy repository by default.
+        allowInsecureImages: true
+image:
+    repository: bitnamilegacy/external-dns
 provider: cloudflare
 cloudflare:
     proxied: false

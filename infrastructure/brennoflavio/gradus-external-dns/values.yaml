@@ -1,0 +1,39 @@
+global:
+    security:
+        # Bitnami's chart rejects the relocated legacy repository by default.
+        allowInsecureImages: true
+image:
+    repository: bitnamilegacy/external-dns
+provider: cloudflare
+cloudflare:
+    proxied: false
+zoneIdFilters:
+    - f03261bb64a9f7786fcc4eb535bd50ef
+sources:
+    - ingress
+    - crd
+domainFilters:
+    - gradus.fit
+registry: txt
+txtOwnerId: gradus-fit
+txtPrefix: _externaldns
+txtEncrypt:
+    enabled: true
+policy: upsert-only
+dryRun: false
+resources:
+    limits:
+        memory: 144Mi
+    requests:
+        cpu: 10m
+        memory: 144Mi
+crd:
+    create: false
+    apiversion: externaldns.k8s.io/v1alpha1
+    kind: DNSEndpoint
+managedRecordTypesFilters:
+    - CNAME
+    - TXT
+extraArgs:
+    ingress-class: external-traefik
+    txt-wildcard-replacement: wildcard

@@ -18,6 +18,12 @@ spec:
     remediation:
       retries: 3
   values:
+    global:
+      security:
+        # Bitnami's chart rejects the relocated legacy repository by default.
+        allowInsecureImages: true
+    image:
+      repository: bitnamilegacy/external-dns
     provider: pihole
     pihole:
       server: http://192.168.0.201:8080
