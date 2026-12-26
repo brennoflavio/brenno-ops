@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gradus
+  namespace: gradus
+spec:
+  podSelector:
+    matchLabels:
+      app: gradus
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: external-ingress-traefik
+      ports:
+        - protocol: TCP
+          port: 8000

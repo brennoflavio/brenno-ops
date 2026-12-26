@@ -1,0 +1,12 @@
+public_origin = "https://gradus.fit"
+sqlite_path = "var/gradus.sqlite3"
+
+[storage]
+backend = "local"
+root = "var/storage"
+
+[matrix]
+enabled = true
+homeserver = "https://matrix.brennoflavio.com.br"
+bot = "@gradus:brennoflavio.com.br"
+admin = "@brenno:brennoflavio.com.br"

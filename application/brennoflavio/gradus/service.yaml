@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gradus
+  namespace: gradus
+spec:
+  selector:
+    app: gradus
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: http
+      name: http
+  type: ClusterIP

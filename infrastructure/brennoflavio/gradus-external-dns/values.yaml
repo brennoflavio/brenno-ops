@@ -16,7 +16,8 @@ domainFilters:
     - gradus.fit
 registry: txt
 txtOwnerId: gradus-fit
-txtPrefix: _externaldns
+# Keep the ownership TXT record under gradus.fit even for the zone apex.
+txtPrefix: "_externaldns-%{record_type}."
 txtEncrypt:
     enabled: true
 policy: upsert-only

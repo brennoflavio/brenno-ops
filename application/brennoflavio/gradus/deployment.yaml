@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gradus
+  namespace: gradus
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: gradus
+  template:
+    metadata:
+      labels:
+        app: gradus
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: migrate
+          image: registry.home.brennoflavio.com.br/apps/gradus:master-e34d185-1798251645 # {"$imagepolicy": "gradus:gradus"}
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - secretRef:
+                name: gradus-secrets
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: config
+              mountPath: /app/gradus.toml
+              subPath: gradus.toml
+              readOnly: true
+            - name: data
+              mountPath: /app/var
+            - name: tmp
+              mountPath: /tmp
+      containers:
+        - name: gradus
+          image: registry.home.brennoflavio.com.br/apps/gradus:master-e34d185-1798251645 # {"$imagepolicy": "gradus:gradus"}
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: gradus-secrets
+          env:
+            # Trust Traefik's HTTPS scheme for Gradus's public origin check.
+            # The ingress NetworkPolicy restricts who can reach this port.
+            - name: FORWARDED_ALLOW_IPS
+              value: "*"
+          startupProbe:
+            tcpSocket:
+              port: http
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: config
+              mountPath: /app/gradus.toml
+              subPath: gradus.toml
+              readOnly: true
+            - name: data
+              mountPath: /app/var
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: gradus-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: gradus
+        - name: tmp
+          emptyDir: {}
