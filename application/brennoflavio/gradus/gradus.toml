@@ -10,3 +10,8 @@ enabled = true
 homeserver = "https://matrix.brennoflavio.com.br"
 bot = "@gradus:brennoflavio.com.br"
 admin = "@brenno:brennoflavio.com.br"
+
+[matrix.tracking]
+enabled = true
+room = "user-sessions"
+inactivity_minutes = 30
