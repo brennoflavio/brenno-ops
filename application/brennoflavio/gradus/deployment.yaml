@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: migrate
-          image: registry.home.brennoflavio.com.br/apps/gradus:master-a8b6883-1798253431 # {"$imagepolicy": "gradus:gradus"}
+          image: registry.home.brennoflavio.com.br/apps/gradus:master-f2eeed8-1798384733 # {"$imagepolicy": "gradus:gradus"}
           command: ["alembic", "upgrade", "head"]
           envFrom:
             - secretRef:
@@ -53,7 +53,7 @@ spec:
               mountPath: /tmp
       containers:
         - name: gradus
-          image: registry.home.brennoflavio.com.br/apps/gradus:master-a8b6883-1798253431 # {"$imagepolicy": "gradus:gradus"}
+          image: registry.home.brennoflavio.com.br/apps/gradus:master-f2eeed8-1798384733 # {"$imagepolicy": "gradus:gradus"}
           ports:
             - name: http
               containerPort: 8000
