@@ -41,9 +41,9 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 464Mi
+        memory: 2Gi
       limits:
-        memory: 464Mi
+        memory: 2Gi
     persistence:
       config:
         size: 5Gi
