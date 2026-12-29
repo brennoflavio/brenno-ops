@@ -2,5 +2,5 @@
 .decrypted~secret.yaml
 .decrypted~*
 .playwright-cli
-.pi/
+.pi
 __pycache__/
