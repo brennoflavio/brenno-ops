@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: syncthing
+  namespace: syncthing
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.20.16
+spec:
+  type: LoadBalancer
+  allocateLoadBalancerNodePorts: false
+  selector:
+    app: syncthing
+  ports:
+    - name: sync-tcp
+      protocol: TCP
+      port: 22000
+      targetPort: sync-tcp
+    - name: sync-quic
+      protocol: UDP
+      port: 22000
+      targetPort: sync-quic
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: syncthing-admin
+  namespace: syncthing
+spec:
+  type: ClusterIP
+  selector:
+    app: syncthing
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8384
+      targetPort: http

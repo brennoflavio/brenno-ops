@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: syncthing
+  namespace: syncthing
+  annotations:
+    cert-manager.io/cluster-issuer: lets-encrypt-dns01
+spec:
+  ingressClassName: internal-traefik
+  rules:
+    - host: syncthing.home.brennoflavio.com.br
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: syncthing-admin
+                port:
+                  number: 8384
+  tls:
+    - hosts:
+        - syncthing.home.brennoflavio.com.br
+      secretName: syncthing-tls
