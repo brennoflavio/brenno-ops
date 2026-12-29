@@ -3,7 +3,7 @@ sqlite_path = "var/gradus.sqlite3"
 
 [assistant]
 enabled = true
-model = "openai-responses:gpt-6-luna"
+model = "openai-chatgpt:gpt-6-luna"
 base_url = "https://coding-agent.home.brennoflavio.com.br/v1"
 # Gradus requires a nonempty key even though the proxy needs no credentials.
 api_key = "unused"
