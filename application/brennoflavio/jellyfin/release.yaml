@@ -51,5 +51,6 @@ spec:
           volume.kubernetes.io/selected-node: brenno-server
       media:
         size: 100Gi
+        readOnly: false
         annotations:
           volume.kubernetes.io/selected-node: brenno-server
